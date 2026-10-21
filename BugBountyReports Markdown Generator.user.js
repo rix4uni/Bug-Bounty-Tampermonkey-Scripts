@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name         BugBountyReports Markdown Generator
 // @namespace    https://kzlabs.in/
-// @version      1.0
+// @version      2.0
 // @description  Generate and copy KrazePlanet labs as BugBountyReports Markdown
 // @match        https://kzlabs.in
 // @match        https://kzlabs.store
+// @match        https://pwnedbox.site
 // @match        http://*/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=kzlabs.in
 // @grant        GM_setClipboard
@@ -20,6 +21,7 @@
     const allowed =
         host === 'kzlabs.in' ||
         host === 'kzlabs.store' ||
+        host === 'pwnedbox.site' ||
 
         // WSL / private IPv4 ranges
         /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
