@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         FOFA Results Copier + Auto Page Size 50
 // @namespace    http://tampermonkey.net/
-// @version      0.5
+// @version      0.6
 // @description  Automatically sets page_size=50 and copy FOFA results to clipboard with one click
 // @author       rix4uni
 // @match        https://en.fofa.info/result?qbase64=*
@@ -14,17 +14,6 @@
 
 (function() {
     'use strict';
-
-    // Auto set page_size=50
-    const currentUrl = new URL(window.location.href);
-    const params = new URLSearchParams(currentUrl.search);
-
-    if (params.get('page_size') !== '50') {
-        params.set('page_size', '50');
-        currentUrl.search = params.toString();
-        window.location.replace(currentUrl.toString());
-        return;
-    }
 
     // Function to extract URLs from FOFA results
     function extractFofaUrls() {
